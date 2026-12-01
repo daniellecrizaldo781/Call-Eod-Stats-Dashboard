@@ -195,18 +195,18 @@ function render(){
     let body = hs.map(h=>{
       let td = '<td class="h">'+esc(hourLbl(h))+'</td>';
       const ht=hTot[h]||{inbound:0,answered:0,missed:0,total:0};
-      days.forEach(d=>{ const c=cell[h+"|"+d]; const mx=dayMax[d];
+      days.forEach((d,di)=>{ const c=cell[h+"|"+d]; const mx=dayMax[d]; const last=di===days.length-1;
         td += '<td class="hv-td">'+hlv(c?c.inbound:0, mx.inbound, "hl-inb")+'</td>'
-            + '<td class="hv-td">'+hlv(c?c.answered:0, mx.answered, "hl-ans")+'</td>'
-            + '<td class="hv-td">'+hlv(c?c.missed:0, mx.missed, "hl-miss")+'</td>'; });
+            + '<td class="hv-td g">'+hlv(c?c.answered:0, mx.answered, "hl-ans")+'</td>'
+            + '<td class="hv-td g'+(last?'':' grp')+'">'+hlv(c?c.missed:0, mx.missed, "hl-miss")+'</td>'; });
       td += '<td class="h hv-tot">'+nf(ht.total)+'</td>';
       return '<tr>'+td+'</tr>';
     }).join("");
-    // total row
+    // total row (mirror the group separators so lines stay aligned)
     let foot = '<tr class="tot"><td class="h"><b>Total</b></td>';
-    days.forEach(d=>{ let i=0,an=0,mi=0;
+    days.forEach((d,di)=>{ let i=0,an=0,mi=0; const last=di===days.length-1;
       Object.keys(cell).forEach(k=>{ if(k.split("|")[1]===d){ i+=cell[k].inbound; an+=cell[k].answered; mi+=cell[k].missed; }});
-      foot += '<td class="hv-td">'+bar(i)+'</td><td class="hv-td">'+bar(an)+'</td><td class="hv-td">'+bar(mi)+'</td>'; });
+      foot += '<td class="hv-td">'+bar(i)+'</td><td class="hv-td g">'+bar(an)+'</td><td class="hv-td g'+(last?'':' grp')+'">'+bar(mi)+'</td>'; });
     let gt=0; Object.values(hTot).forEach(t=>{gt+=t.total;});
     foot += '<td class="h hv-tot"><b>'+nf(gt)+'</b></td></tr>';
     hv.innerHTML = '<table class="hvmatrix"><thead>'+th+'</thead><tbody>'+body+foot+'</tbody></table>';
