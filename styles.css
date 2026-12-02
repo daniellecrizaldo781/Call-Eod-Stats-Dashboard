@@ -89,6 +89,18 @@ header.hero p{margin:4px 0 0;opacity:.92;font-size:13.5px;font-weight:500;letter
 #reportFrame{width:100%;height:calc(100vh - 190px);min-height:520px;border:1px solid var(--line);
   border-radius:16px;margin-top:12px;background:#fff;box-shadow:var(--sh)}
 
+/* Weekly Report tab = full-page deck: hide the dashboard chrome so the iframe fills the viewport */
+body.report-mode header.hero,
+body.report-mode .filters,
+body.report-mode .notice,
+body.report-mode #dqNotice,
+body.report-mode #pageReport .pagehint{display:none!important}
+body.report-mode .wrap{max-width:100%;padding:0;margin:0}
+body.report-mode .topnav{position:sticky;top:0;z-index:50;margin:0;padding:12px 22px;
+  background:#8E5CA8;border-radius:0;gap:8px}
+body.report-mode #pageReport{height:calc(100vh - 46px);overflow:hidden;display:flex;flex-direction:column}
+body.report-mode #reportFrame{flex:1;height:100%;width:100%;min-height:0;border:none;border-radius:0;margin:0;box-shadow:none}
+
 /* agent page controls + ranking */
 .agent-controls{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;background:var(--white);
   border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin:14px 0 4px;box-shadow:var(--sh)}

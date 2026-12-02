@@ -202,6 +202,9 @@ function setPage(p){
   F.page = p;
   document.querySelectorAll(".page").forEach(s => { s.hidden = (s.id !== "page"+p.charAt(0).toUpperCase()+p.slice(1)); });
   document.querySelectorAll(".topnav .navbtn").forEach(b => b.classList.toggle("on", b.dataset.page===p));
+  // Weekly Report = full-page deck: hide the dashboard header/filters/banners so the
+  // iframe fills the whole viewport.
+  document.body.classList.toggle("report-mode", p === "report");
   // Call Breakdown page: keep the full date range so all ticket data shows; View = None suits it.
   if (p === "break"){ F.gran = "none"; [...$("granPills").children].forEach(x=>x.classList.toggle("on", x.dataset.v==="none")); applyGran("none"); }
   render();   // re-render so the now-visible page is populated
