@@ -50,6 +50,7 @@ function renderDQ(){
 }
 function wire(){
   document.querySelectorAll(".topnav .navbtn").forEach(b=>b.onclick=()=>setPage(b.dataset.page));
+  const backBtn = $("reportBack"); if (backBtn) backBtn.onclick = () => setPage("main");
   // Weekly Report: fullscreen toggle + focus the iframe so arrow keys work
   const rf = document.getElementById("reportFrame");
   if (rf){

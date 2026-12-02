@@ -100,6 +100,11 @@ body.report-mode .topnav{position:sticky;top:0;z-index:50;margin:0;padding:12px 
   background:#8E5CA8;border-radius:0;gap:8px}
 body.report-mode #pageReport{height:calc(100vh - 46px);overflow:hidden;display:flex;flex-direction:column}
 body.report-mode #reportFrame{flex:1;height:100%;width:100%;min-height:0;border:none;border-radius:0;margin:0;box-shadow:none}
+/* Back button: hidden in normal dashboard nav, shown only in full-page report mode */
+.report-back{display:none}
+body.report-mode .report-back{display:inline-flex;margin-left:auto}
+body.report-mode .report-back{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4)}
+body.report-mode .report-back:hover{background:rgba(255,255,255,.3)}
 
 /* agent page controls + ranking */
 .agent-controls{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;background:var(--white);
