@@ -208,6 +208,8 @@ function setPage(p){
   document.body.classList.toggle("report-mode", p === "report");
   // Call Breakdown page: keep the full date range so all ticket data shows; View = None suits it.
   if (p === "break"){ F.gran = "none"; [...$("granPills").children].forEach(x=>x.classList.toggle("on", x.dataset.v==="none")); applyGran("none"); }
+  // Calculator page: build the form on first show (app-calc.js keeps typed values).
+  if (p === "calc" && typeof renderCalc === "function") renderCalc();
   render();   // re-render so the now-visible page is populated
 }
 (function init(){

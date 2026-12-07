@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Call Team Dashboard</title><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="styles.css?v=20261207-3d3b38a08b"></head>
+<title>Call Team Dashboard</title><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="styles.css?v=20261207calc1"></head>
 <body><div class="wrap">
 
 <header class="hero">
@@ -22,6 +22,7 @@
     <button class="navbtn" id="navAgent" data-page="agent">&#128100; Agent Performance</button>
     <button class="navbtn" id="navForecast" data-page="forecast">&#128202; Call Forecast &amp; Staffing</button>
     <button class="navbtn" id="navReport" data-page="report">&#128202; Weekly Report</button>
+    <button class="navbtn" id="navCalc" data-page="calc">&#129518; Calculator</button>
     <button class="navbtn report-back" id="reportBack" title="Back to dashboard">&#8592; Back</button>
   </nav>
 </header>
@@ -273,6 +274,23 @@
   <div id="forecastRoot"></div>
 </section>
 
+<!-- ============================ PAGE: CALCULATOR (TEST 2.0 formulas + ProductList prices) ============================ -->
+<section class="page" id="pageCalc" hidden>
+  <div class="card">
+    <div class="card-head">
+      <h3>Change &amp; Refund Calculators</h3>
+      <span class="calc-hint" id="calcSync">Prices load from the ProductList sheet</span>
+    </div>
+    <div class="calc-tabs" role="tablist">
+      <button class="calc-tab active" data-calc="change" role="tab">Change Main Item</button>
+      <button class="calc-tab" data-calc="upsell" role="tab">Upsell Refund</button>
+      <button class="calc-tab" data-calc="ret" role="tab">Return Refund</button>
+      <button class="calc-tab" data-calc="order" role="tab">Order Total</button>
+    </div>
+    <div id="calcPane"></div>
+  </div>
+</section>
+
 <!-- ============================ PAGE: WEEKLY REPORT ============================ -->
 <section class="page" id="pageReport" hidden>
   <div class="pagehint">&#128202; Weekly Call Team Report &mdash; present with &#8592;/&#8594; arrow keys, or Print / Ctrl+P to export a PDF. Auto-updates with the latest synced data.
@@ -283,15 +301,17 @@
 <footer>Created by Danielle Ann Mari Crizaldo &mdash; Call Team Lead</footer>
 </div>
 <div class="tip" id="tip"></div>
-<script src="data.js?v=20261207-3d3b38a08b"></script>
-<script src="app-core.js?v=20261207-3d3b38a08b"></script>
-<script src="app-charts.js?v=20261207-3d3b38a08b"></script>
-<script src="app-period.js?v=20261207-3d3b38a08b"></script>
-<script src="app-render1.js?v=20261207-3d3b38a08b"></script>
-<script src="app-render2.js?v=20261207-3d3b38a08b"></script>
-<script src="app-render3.js?v=20261207-3d3b38a08b"></script>
-<script src="app-breakdown.js?v=20261207-3d3b38a08b"></script>
-<script src="app-forecast.js?v=20261207-3d3b38a08b"></script>
-<script src="app-status.js?v=20261207-3d3b38a08b"></script>
-<script src="app-init.js?v=20261207-3d3b38a08b"></script>
+<script src="data.js?v=20261207calc1"></script>
+<script src="app-core.js?v=20261207calc1"></script>
+<script src="app-charts.js?v=20261207calc1"></script>
+<script src="app-period.js?v=20261207calc1"></script>
+<script src="app-render1.js?v=20261207calc1"></script>
+<script src="app-render2.js?v=20261207calc1"></script>
+<script src="app-render3.js?v=20261207calc1"></script>
+<script src="app-breakdown.js?v=20261207calc1"></script>
+<script src="app-forecast.js?v=20261207calc1"></script>
+<script src="app-status.js?v=20261207calc1"></script>
+<script src="calc-data.js?v=20261207calc1"></script>
+<script src="app-calc.js?v=20261207calc1"></script>
+<script src="app-init.js?v=20261207calc1"></script>
 </body></html>
