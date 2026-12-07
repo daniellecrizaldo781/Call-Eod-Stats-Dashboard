@@ -38,13 +38,18 @@ jobs:
           STATUS_SHEET: ${{ secrets.STATUS_SHEET }}
         run: python sync_sheets.py
 
+      - name: Rebuild calculator price list (ProductList tab)
+        # Calculator prices come from the same workbook the Team Dashboard 2.0
+        # calculator uses; refresh them on the same schedule.
+        run: python build_calc_data.py
+
       - name: Bump cache-buster in index.html
         # Build a CONTENT HASH of every source file (styles.css, all *.js, app-*.js,
         # index.html itself, plus data.js when it changed). The stamp changes ONLY
         # when the served assets actually changed, so browsers always re-fetch the
         # new CSS/JS and never stay stuck on stale cached assets.
         run: |
-          STAMP=$(date +%Y%m%d)-$(cat styles.css app-*.js app-core.js data.js index.html 2>/dev/null | sha256sum | cut -c1-10)
+          STAMP=$(date +%Y%m%d)-$(cat styles.css app-*.js app-core.js calc-data.js data.js index.html 2>/dev/null | sha256sum | cut -c1-10)
           sed -i -E "s/\?v=[0-9A-Za-z-]+/?v=${STAMP}/g" index.html
           echo "cache-buster set to v=${STAMP}"
 
@@ -52,7 +57,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data.js index.html
+          git add data.js index.html calc-data.js
           # Always commit/push when index.html changed (stamp), even if data.js unchanged,
           # so CSS/JS edits propagate to browsers via a fresh cache-buster.
           if git diff --cached --quiet; then
